@@ -66,40 +66,44 @@ DEFAULT_OPTIMAL_API = ""
 # 占位符检测：命中任意一个就认为用户还没配置
 PLACEHOLDER_MARKERS = ("你的", "YOUR_", "YOUR-", "example.com", "yourdomain")
 
-# 20 个三网优选域名（443）+ 10 个高稳 8443 端口变体；运行前由 Runner 直接做真 CF 探活过滤（零 Worker 额度）
+# 34 个优选域名（来源 bestcf-domains-20261214-160006.txt，按实测延迟升序，保留各自端口：
+# 443 / 2053 / 2083 / 2087 / 2096 / 8443 均为 Cloudflare 可用 TLS 端口）；
+# 运行前由 Runner 直接做真 CF 探活过滤（零 Worker 额度）
 DEFAULT_EDGE_HOSTS = [
-    # 443 优选域名（20 个三网优化核心池）
-    "mfa.gov.ua:443",
-    "saas.sin.fan:443",
-    "store.ubi.com:443",
-    "openai.com:443",
-    "cf.0sm.com:443",
-    "www.shopify.com:443",
-    "cf.877774.xyz:443",
-    "cdns.doon.eu.org:443",
-    "cdn.664667.xyz:443",
-    "www.nexusmods.com:443",
-    "cf.090227.xyz:443",
-    "cloudflare.182682.xyz:443",
-    "cf.licdn.top:443",
-    "freeyx.cloudflare88.eu.org:443",
-    "bestcf.onecf.eu.org:443",
-    "icook.tw:443",
-    "www.visa.com.sg:443",
-    "www.csgo.com:443",
-    "ip.sb:443",
-    "www.cloudflare-cn.com:443",
-    # 8443 优选域名（与 443 交替分配，降低单端口拥堵与封锁风险）
-    "saas.sin.fan:8443",
-    "cf.090227.xyz:8443",
-    "cloudflare.182682.xyz:8443",
-    "cf.877774.xyz:8443",
-    "cf.0sm.com:8443",
-    "openai.com:8443",
-    "www.shopify.com:8443",
-    "www.visa.com.sg:8443",
-    "icook.tw:8443",
-    "ip.sb:8443",
+    "cdn.7zz.cn:2096",  # JP 59 ms
+    "fn.130519.xyz:2083",  # JP 72 ms
+    "cf.3666888.xyz:2087",  # JP 76 ms
+    "vps.cheng2001.top:2053",  # JP 78 ms
+    "53.fs1.hubspotusercontent-na1.net:8443",  # SG 83 ms
+    "wppaunz.com:2053",  # SG 85 ms
+    "funko.com:2096",  # SG 85 ms
+    "www.jp.pima.gov:2053",  # SG 85 ms
+    "constitution.congress.gov:443",  # SG 85 ms
+    "www.giannidelprete.it:443",  # SG 86 ms
+    "openai.com:2083",  # SG 86 ms
+    "jobsdb.com:2096",  # SG 86 ms
+    "www.dbs.com.sg:2087",  # SG 86 ms
+    "egov.uscis.gov:443",  # SG 87 ms
+    "linear.app:8443",  # SG 87 ms
+    "academy.7shifts.com:2053",  # SG 87 ms
+    "staticdelivery.nexusmods.com:2083",  # SG 87 ms
+    "idc.urkeji.com:2096",  # JP 88 ms
+    "cf.xreak.top:2083",  # JP 93 ms
+    "www.ntu.edu.sg:2096",  # US 154 ms
+    "flightradar24.com:2053",  # US 155 ms
+    "my.vultr.com:443",  # US 161 ms
+    "www.trumpgolf.com:2083",  # US 162 ms
+    "sourceforge.net:8443",  # US 163 ms
+    "www.scayle.com:2096",  # US 163 ms
+    "unpkg.com:2096",  # US 163 ms
+    "mogas.com:2087",  # US 163 ms
+    "dexari.com:2087",  # US 164 ms
+    "w3.org:2053",  # US 164 ms
+    "clickhouse.com:2096",  # US 164 ms
+    "iili.io:2096",  # NL 177 ms
+    "wallpaperflare.com:2096",  # NL 177 ms
+    "carpt.net:2053",  # NL 177 ms
+    "yd.zhuqq.qzz.io:2096",  # US 177 ms
 ]
 
 NON_TLS_PORTS = {80, 8080, 8880, 2052, 2082, 2086, 2095}
